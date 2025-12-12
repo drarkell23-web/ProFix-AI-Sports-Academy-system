@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | ProFix AI Academy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='mobile.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+    <div class="admin-container">
+        
+        <header class="admin-header">
+            <h1 class="admin-title">User Account Management</h1>
+            <div class="header-actions">
+                <a href="{{ url_for('admin_dashboard') }}" class="back-btn">← Admin Panel</a>
+            </div>
+        </header>
+
+        <h2><i class="icon-users"></i> Staff & Coach Accounts</h2>
+            
+        <button id="add-user-btn" class="primary-btn"><i class="icon-plus"></i> Add New User</button>
+        
+        <div class="data-table-container">
+            <table id="user-management-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Last Login</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+
+        <div id="user-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h3><span id="modal-action-type">Add</span> User</h3>
+                <form id="user-form">
+                    <input type="hidden" id="user-id" name="id">
+                    <label>
+                        Full Name:
+                        <input type="text" id="full-name" name="full_name" required>
+                    </label>
+                    <label>
+                        Username:
+                        <input type="text" id="username" name="username" required>
+                    </label>
+                    <label>
+                        Role:
+                        <select id="role" name="role" required>
+                            <option value="Admin">Admin</option>
+                            <option value="Coach">Coach</option>
+                            <option value="Grounds">Grounds Staff</option>
+                        </select>
+                    </label>
+                    <label>
+                        Status:
+                        <select id="status" name="status" required>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </label>
+                    <label>
+                        Password (Leave blank if not changing):
+                        <input type="password" id="password" name="password">
+                    </label>
+                    
+                    <button type="submit" class="primary-btn">Save User</button>
+                    <button type="button" id="delete-user-btn" class="secondary-btn delete-user-btn-inline">Delete</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script> 
+    </body>
+</html>

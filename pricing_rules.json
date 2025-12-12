@@ -1,0 +1,30 @@
+{
+    "membership_base_monthly": 150.00,
+    "membership_annual_discount_percent": 10,
+    "private_session_coach_tier_1_rate": 80.00,
+    "private_session_coach_tier_2_rate": 120.00,
+    
+    "resource_base_rate_cricket_pitch_per_hour": 50.00,
+    "resource_base_rate_hockey_rink_per_hour": 75.00,
+    "resource_base_rate_batting_cage_per_hour": 30.00,
+
+    "dynamic_pricing_enabled": true,
+    
+    "dynamic_modifier_peak_hours_percent": 30,
+    "dynamic_modifier_off_peak_discount_percent": 15,
+    "dynamic_modifier_high_demand_threshold": 85,
+    
+    "ai_pricing_sensitivity_factor": 0.05,
+    "ai_pricing_max_increase_percent": 25,
+    "ai_pricing_max_decrease_percent": 10,
+
+    "peak_hours_start_weekday": "16:00",
+    "peak_hours_end_weekday": "21:00",
+    "peak_hours_start_weekend": "09:00",
+    "peak_hours_end_weekend": "18:00",
+    
+    "churn_risk_threshold_score": 0.40,
+    "coach_wage_allocation_percent": 60,
+
+    "tax_rate_percent": 7.0
+}

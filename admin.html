@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | ProFix AI Academy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='mobile.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+</head>
+<body>
+    <div class="admin-container">
+        
+        <header class="admin-header">
+            <h1 class="admin-title">Admin Configuration Panel</h1>
+            <div class="header-actions">
+                <a href="{{ url_for('index') }}" class="back-btn">← Main Dashboard</a>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </header>
+
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="system-status">System Status</button>
+            <button class="tab-btn" data-tab="pricing-config">Pricing & AI Rules</button>
+            <button class="tab-btn" data-tab="user-mgmt">User Management</button>
+        </nav>
+
+        <section id="system-status" class="tab-content active">
+            <h2><i class="icon-server"></i> Worker & DB Status</h2>
+            
+            <div class="status-grid">
+                <div class="status-card" id="worker-status">
+                    <p class="status-label">Background Worker</p>
+                    <p class="status-value status-fail" id="worker-cli-state">Offline</p>
+                    <small>Last check: <span id="worker-last-check">N/A</span></small>
+                </div>
+                <div class="status-card" id="task-queue-status">
+                    <p class="status-label">Pending AI Tasks</p>
+                    <p class="status-value" id="pending-task-count">0</p>
+                    <small>Tasks awaiting processing</small>
+                </div>
+                <div class="status-card" id="db-conn-status">
+                    <p class="status-label">Database Connection</p>
+                    <p class="status-value status-ok" id="db-state">Connected</p>
+                    <small>SQLite: profix_saas.db</small>
+                </div>
+            </div>
+
+            <h3>Critical System Logs</h3>
+            <pre id="system-logs" class="log-viewer">
+                Loading system activity logs...
+            </pre>
+        </section>
+
+        <section id="pricing-config" class="tab-content">
+            <h2><i class="icon-money"></i> Dynamic Pricing & AI Sensitivity</h2>
+            <p>Modify core financial rules and the aggressiveness of AI optimization algorithms.</p>
+
+            <form id="pricing-config-form" class="config-form">
+                
+                <fieldset>
+                    <legend>Base Rates</legend>
+                    <label>
+                        Cricket Pitch Base Rate ($/hr):
+                        <input type="number" step="0.01" name="resource_base_rate_cricket_pitch_per_hour" id="rate-pitch" required>
+                    </label>
+                    <label>
+                        Tier 1 Coach Session Rate ($/hr):
+                        <input type="number" step="0.01" name="private_session_coach_tier_1_rate" id="rate-coach-tier1" required>
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>AI Dynamic Control</legend>
+                    <label>
+                        Dynamic Pricing Enabled:
+                        <select name="dynamic_pricing_enabled" id="ai-enabled" required>
+                            <option value="true">Enabled</option>
+                            <option value="false">Disabled</option>
+                        </select>
+                    </label>
+                    <label>
+                        AI Pricing Sensitivity Factor (0.01 to 0.10):
+                        <input type="number" step="0.01" min="0.01" max="0.10" name="ai_pricing_sensitivity_factor" id="ai-sensitivity" required>
+                    </label>
+                    <label>
+                        Churn Risk Threshold Score (0.0 to 1.0):
+                        <input type="number" step="0.01" min="0.0" max="1.0" name="churn_risk_threshold_score" id="churn-threshold" required>
+                    </label>
+                </fieldset>
+
+                <button type="submit" class="primary-btn"><i class="icon-save"></i> Save Configuration</button>
+                <div id="config-message" class="info-message"></div>
+            </form>
+        </section>
+
+        <section id="user-mgmt" class="tab-content">
+            <h2><i class="icon-users"></i> Staff & Coach Accounts</h2>
+            
+            <button id="add-user-btn" class="secondary-btn"><i class="icon-plus"></i> Add New User</button>
+            
+            <div class="data-table-container">
+                <table id="user-list-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+        
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

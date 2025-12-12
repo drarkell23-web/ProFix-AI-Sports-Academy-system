@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Deep Dive Dashboard | ProFix AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='mobile.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <header class="top-header">
+            <h1 class="app-title">AI Deep Dive</h1>
+            <div class="header-actions">
+                <a href="{{ url_for('index') }}" class="back-btn">← Main Dashboard</a>
+            </div>
+        </header>
+
+        <h2><i class="icon-brain"></i> Predictive Trends & Optimization History</h2>
+
+        <div class="kpi-grid">
+            <div class="kpi-card kpi-alert">
+                <p class="kpi-label">Predicted Churn Risk (90 Days)</p>
+                <p class="kpi-value" id="churn-forecast">3.5%</p>
+                <small>Sentiment analysis suggests 8 athletes are high risk.</small>
+            </div>
+            <div class="kpi-card">
+                <p class="kpi-label">Dynamic Pricing Index</p>
+                <p class="kpi-value" id="pricing-index">+7.2%</p>
+                <small>Average price lift vs. base rate this month.</small>
+            </div>
+        </div>
+        
+        <section class="chart-section">
+            <h3>Injury Risk Score Trend (Academy-Wide)</h3>
+            <div id="risk-trend-chart" class="chart-placeholder">
+                [Placeholder for Chart showing Avg Injury Risk Score over time]
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <h3>Revenue Forecast vs. Actual</h3>
+            <div id="revenue-chart" class="chart-placeholder">
+                [Placeholder for Chart showing Predicted Revenue vs Actual Revenue]
+            </div>
+        </section>
+
+        <h3>Latest Optimization Cycle Report</h3>
+        <div id="latest-report-summary" class="tool-card">
+            <p>Report ID: <span id="report-id">RPT-20251212-001</span></p>
+            <p>Recommendation: <span id="recommendation">Maintain dynamic pricing. Review coach load.</span></p>
+            <button class="primary-btn" onclick="requestNewReport()">Generate New Report</button>
+            <button class="secondary-btn" onclick="downloadLastReport()">Download PDF</button>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script> 
+</body>
+</html>

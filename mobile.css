@@ -1,0 +1,414 @@
+/* ====================================
+   ProFix AI Academy - Mobile/PWA Styling
+   Applies to login.html and index.html
+   ==================================== */
+
+/* --- 1. Base Reset and Variables --- */
+:root {
+    --color-primary: #00796b; /* Teal */
+    --color-secondary: #004c4c; /* Darker Teal */
+    --color-text-dark: #333333;
+    --color-text-light: #ffffff;
+    --color-background: #f4f7f6;
+    --color-card-background: #ffffff;
+    --color-success: #4CAF50;
+    --color-warning: #FFC107;
+    --color-fail: #D32F2F;
+    --border-radius: 8px;
+    --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.calendar-container {
+    min-height: 800px;
+    margin-top: 20px;
+}
+
+.calendar-loading {
+    text-align: center;
+    padding: 50px;
+}
+
+.delete-user-btn-inline {
+    display: none;
+    float: right;
+}
+
+.footer-text {
+    margin-top: 20px;
+    color: #777;
+    font-size: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    padding-bottom: 80px; /* Space for fixed elements */
+}
+
+/* --- 2. Layout and Containers --- */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- 3. Header and Navigation --- */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.app-title {
+    font-size: 24px;
+    color: var(--color-secondary);
+    font-weight: 900;
+}
+
+.user-info {
+    font-size: 14px;
+    color: #555;
+}
+
+.logout-btn, .admin-link, .back-btn {
+    text-decoration: none;
+    color: var(--color-primary);
+    padding: 8px 12px;
+    border-radius: var(--border-radius);
+    transition: background-color 0.2s;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.logout-btn:hover, .admin-link:hover, .back-btn:hover {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+}
+
+.tab-navigation {
+    display: flex;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 12px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #777;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    color: var(--color-primary);
+    border-bottom: 3px solid var(--color-primary);
+}
+
+.tab-content {
+    display: none;
+    padding: 10px 0;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* --- 4. KPIs and Grids --- */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.kpi-card {
+    background: var(--color-card-background);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    border-left: 5px solid var(--color-primary);
+}
+
+.kpi-label {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+.kpi-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+.kpi-alert {
+    border-left-color: var(--color-fail);
+}
+
+.kpi-warning {
+    border-left-color: var(--color-warning);
+}
+
+/* --- 5. Forms and Inputs (Used in both dashboards and login) --- */
+input[type="text"], 
+input[type="password"], 
+input[type="number"], 
+input[type="url"],
+select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px 0;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    font-size: 16px;
+}
+
+.primary-btn, .secondary-btn, .action-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    font-size: 14px;
+}
+
+.primary-btn {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    margin-right: 10px;
+}
+
+.primary-btn:hover {
+    background-color: var(--color-secondary);
+}
+
+.secondary-btn {
+    background-color: #f0f0f0;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+}
+
+.secondary-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* --- 6. Tables and Data Display --- */
+.data-table-container {
+    background: var(--color-card-background);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #f0f8ff;
+    font-weight: 700;
+    color: var(--color-secondary);
+    font-size: 14px;
+}
+
+tr:hover {
+    background-color: #f9f9f9;
+}
+
+.action-btn {
+    font-size: 12px;
+    padding: 6px 10px;
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+}
+
+/* --- 7. AI Tools and Results --- */
+.tool-card {
+    background: var(--color-card-background);
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.tool-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 5px;
+}
+
+.tool-result {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    background-color: #f7f7f7;
+    font-style: italic;
+}
+
+.knowledge-snippet {
+    background-color: #e6f7f7;
+    padding: 10px;
+    border-left: 5px solid var(--color-primary);
+    margin: 10px 0;
+    font-style: normal;
+}
+
+/* --- 8. Status and Messages --- */
+.status-ok {
+    color: var(--color-success);
+    font-weight: 700;
+}
+
+.status-warning {
+    color: var(--color-warning);
+    font-weight: 700;
+}
+
+.status-fail {
+    color: var(--color-fail);
+    font-weight: 700;
+}
+
+.info-message {
+    padding: 10px;
+    border-radius: var(--border-radius);
+    margin-top: 10px;
+    display: none;
+    font-weight: 600;
+}
+
+.info-message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.info-message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* --- 9. Modal Styling (Task Status) --- */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.4); 
+}
+
+.modal-content {
+    background-color: var(--color-card-background);
+    margin: 15% auto; 
+    padding: 20px;
+    border-radius: var(--border-radius);
+    width: 80%; 
+    max-width: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: var(--color-text-dark);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#task-status-display p {
+    margin-top: 5px;
+    font-size: 16px;
+}
+
+#task-status-value {
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: #ddd;
+}
+
+.status-pending { background-color: var(--color-warning); color: var(--color-text-dark); }
+.status-running { background-color: #00bcd4; color: var(--color-text-light); }
+.status-completed { background-color: var(--color-success); color: var(--color-text-light); }
+.status-failed { background-color: var(--color-fail); color: var(--color-text-light); }
+
+/* --- 10. Media Queries for Mobile/Tablet --- */
+/* Adjustments for smaller screens */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 10px;
+    }
+
+    .top-header {
+        flex-wrap: wrap;
+        padding: 10px 0;
+        gap: 10px;
+    }
+
+    .app-title {
+        flex-basis: 100%;
+        text-align: center;
+    }
+
+    .user-info, .logout-btn, .admin-link {
+        flex-grow: 1;
+        text-align: center;
+        margin: 5px 0;
+    }
+    
+    .logout-btn, .admin-link, .back-btn {
+        padding: 6px 10px;
+    }
+    
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .data-table-container {
+        padding: 15px;
+    }
+    
+    .tool-card {
+        padding: 15px;
+    }
+}

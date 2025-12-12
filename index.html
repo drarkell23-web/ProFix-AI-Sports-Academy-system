@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='favicon.png') }}">
+    <title>ProFix AI Dashboard | {{ user.role }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='mobile.css') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <header class="top-header">
+            <h1 class="app-title">ProFix AI</h1>
+            <div class="user-info">
+                Welcome, **{{ user.full_name }}** ({{ user.role }})
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            {% if user.role == 'Admin' %}
+                <a href="{{ url_for('admin_dashboard') }}" class="admin-link">Admin Config</a>
+            {% endif %}
+        </header>
+
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="data-hub">Data Hub</button>
+            <button class="tab-btn" data-tab="schedule">Schedule</button>
+            <button class="tab-btn" data-tab="ai-tools">AI Tools</button>
+        </nav>
+
+        <section id="data-hub" class="tab-content active">
+            <h2><i class="icon-pulse"></i> Real-time Athlete Health & Performance</h2>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card" id="kpi-risk">
+                    <p class="kpi-label">Avg. Injury Risk Score</p>
+                    <p class="kpi-value" data-kpi="avg-risk">Loading...</p>
+                    <small>High risk athletes require review.</small>
+                </div>
+                <div class="kpi-card" id="kpi-utilization">
+                    <p class="kpi-label">Pitch Utilization (Next Week)</p>
+                    <p class="kpi-value" data-kpi="utilization">Loading...</p>
+                    <small>Target: 80%</small>
+                </div>
+            </div>
+
+            <div class="data-table-container">
+                <h3>High-Risk Athlete Watchlist</h3>
+                <table id="risk-watchlist">
+                    <thead>
+                        <tr>
+                            <th>Athlete</th>
+                            <th>Risk Score</th>
+                            <th>Primary Flaw</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="schedule" class="tab-content">
+            <h2><i class="icon-calendar"></i> Academy Schedule & Dispatch</h2>
+            
+            <div class="schedule-controls">
+                <select id="resource-filter" title="Filter schedule by resource type">
+                    <option value="all">View All Resources</option>
+                    <option value="Coach">Coaches</option>
+                    <option value="Pitch">Pitches</option>
+                </select>
+                <button id="dispatch-request-btn" class="primary-btn"><i class="icon-plus"></i> New Assignment Request</button>
+            </div>
+            
+            <div id="schedule-calendar">
+                <p class="loading-message">Loading next 7 days of schedule...</p>
+            </div>
+        </section>
+
+        <section id="ai-tools" class="tab-content">
+            <h2><i class="icon-brain"></i> AI Service Tools</h2>
+            
+            <div class="tool-card">
+                <h3>1. Biometric Skill Analysis</h3>
+                <p>Upload a video to analyze posture, movement, and receive precise, physics-based corrections.</p>
+                <form id="skill-analysis-form">
+                    <select id="athlete-select-skill" title="Select athlete for skill analysis" required>
+                        <option value="">Select Athlete</option>
+                        </select>
+                    <input type="url" id="video-url" placeholder="Video URL (e.g., cloud link)" required>
+                    <button type="submit" class="secondary-btn"><i class="icon-video"></i> Run Analysis</button>
+                </form>
+                <div id="skill-analysis-result" class="tool-result"></div>
+            </div>
+
+            <div class="tool-card">
+                <h3>2. Technical Knowledge Lookup (Vector DB)</h3>
+                <p>Query the sports science knowledge base for advanced drills and coaching concepts.</p>
+                <form id="knowledge-lookup-form">
+                    <input type="text" id="knowledge-query" placeholder="E.g., What is ACWR?" required>
+                    <button type="submit" class="secondary-btn"><i class="icon-search"></i> Search Knowledge</button>
+                </form>
+                <div id="knowledge-result" class="tool-result"></div>
+            </div>
+        </section>
+
+        <div id="task-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h3>Task Status</h3>
+                <p id="task-modal-message">Your request has been queued.</p>
+                <div id="task-status-display">
+                    <p>Status: <span id="task-status-value">PENDING</span></p>
+                    <p>Type: <span id="task-type-value"></span></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

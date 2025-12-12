@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Inventory | ProFix AI Academy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='mobile.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+    <div class="admin-container">
+        
+        <header class="admin-header">
+            <h1 class="admin-title">Asset & Inventory Management</h1>
+            <div class="header-actions">
+                <a href="{{ url_for('admin_dashboard') }}" class="back-btn">← Admin Panel</a>
+            </div>
+        </header>
+
+        <h2><i class="icon-wrench"></i> Equipment Stock & Loan Status</h2>
+            
+        <div class="inventory-controls">
+            <button id="add-equipment-btn" class="primary-btn"><i class="icon-plus"></i> Add New Asset</button>
+            <select id="loan-status-filter" title="Filter equipment by loan status">
+                <option value="all">Status: All</option>
+                <option value="loaned">Loaned Out</option>
+                <option value="available">Available</option>
+                <option value="maintenance">In Maintenance</option>
+            </select>
+        </div>
+        
+        <div class="data-table-container">
+            <table id="inventory-table">
+                <thead>
+                    <tr>
+                        <th>Asset ID</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Last Loan</th>
+                        <th>Total Loans</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+
+        <h3>Active Loan Log</h3>
+        <div class="data-table-container">
+             <table id="active-loan-table">
+                <thead>
+                    <tr>
+                        <th>Equipment</th>
+                        <th>Loaned To</th>
+                        <th>Loan Time</th>
+                        <th>Expected Return</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script> 
+</body>
+</html>

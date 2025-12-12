@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy Calendar | ProFix AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='mobile.css') }}">
+    </head>
+<body>
+    <div class="dashboard-container">
+        
+        <header class="top-header">
+            <h1 class="app-title">Master Schedule</h1>
+            <div class="header-actions">
+                <a href="{{ url_for('index') }}" class="back-btn">← Main Dashboard</a>
+            </div>
+        </header>
+
+        <div class="schedule-header">
+            <select id="view-selector" title="Choose calendar view format">
+                <option value="day">Day View</option>
+                <option value="week">Week View</option>
+                <option value="month">Month View</option>
+            </select>
+            <select id="resource-filter-main" title="Filter schedule by resource">
+                <option value="{{ user.id }}">My Schedule</option>
+                <option value="PitchA">Cricket Pitch A</option>
+                <option value="RinkWest">Hockey Rink West</option>
+                <option value="All">All Resources</option>
+            </select>
+            <button id="new-booking-btn" class="primary-btn"><i class="icon-plus"></i> New Booking</button>
+        </div>
+
+        <div id="full-calendar-view" class="calendar-container">
+            <p class="calendar-loading">Loading high-density schedule data...</p>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script> 
+</body>
+</html>
